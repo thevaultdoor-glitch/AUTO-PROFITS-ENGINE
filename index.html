@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$40K Digital Product Funnel Planner</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .product-tier {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            border-left: 4px solid #667eea;
+            background: #f8f9ff;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+            border-left-color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen p-4 md:p-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="glass p-6 mb-6">
+                <h1 class="text-4xl font-bold gradient-text mb-2">$40K Digital Product Funnel System</h1>
+                <p class="text-gray-600">Your complete toolkit for building a profitable digital product business</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="glass p-4 mb-6">
+                <div class="flex flex-wrap gap-2">
+                    <button class="tab-button active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+                    <button class="tab-button" onclick="switchTab('product')">🎯 Product Builder</button>
+                    <button class="tab-button" onclick="switchTab('funnel')">💰 Funnel Calculator</button>
+                    <button class="tab-button" onclick="switchTab('content')">📱 Content Planner</button>
+                    <button class="tab-button" onclick="switchTab('checklist')">✅ Success Checklist</button>
+                    <button class="tab-button" onclick="switchTab('guide')">📚 Complete Guide</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="stat-card">
+                        <div class="text-sm opacity-90 mb-2">Monthly Revenue Goal</div>
+                        <div class="text-3xl font-bold" id="monthlyGoal">$40,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-sm opacity-90 mb-2">Daily Sales Needed</div>
+                        <div class="text-3xl font-bold" id="dailySalesNeeded">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-sm opacity-90 mb-2">Daily Traffic Goal</div>
+                        <div class="text-3xl font-bold" id="trafficGoal">700</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-4 gradient-text">Quick Revenue Calculator</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Front-End Product Price ($)</label>
+                                <input type="number" id="quickFrontPrice" class="input-field" placeholder="27" value="27">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Average Backend Revenue ($)</label>
+                                <input type="number" id="quickBackendPrice" class="input-field" placeholder="455" value="455">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Daily Sales</label>
+                                <input type="number" id="quickDailySales" class="input-field" placeholder="3" value="3">
+                            </div>
+                            <button class="btn-primary w-full" onclick="calculateQuickRevenue()">Calculate Revenue</button>
+                            <div id="quickResult" class="text-center p-4 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg hidden">
+                                <div class="text-sm text-gray-600">Projected Monthly Revenue</div>
+                                <div class="text-3xl font-bold gradient-text" id="quickMonthlyRevenue">$0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="text-xl font-bold mb-4 gradient-text">Traffic Conversion Stats</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Daily Traffic</label>
+                                <input type="number" id="dailyTraffic" class="input-field" placeholder="700" value="700">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Conversion Rate (%)</label>
+                                <input type="number" id="conversionRate" class="input-field" placeholder="1" value="1" step="0.1">
+                            </div>
+                            <button class="btn-primary w-full" onclick="calculateConversion()">Calculate</button>
+                            <div id="conversionResult" class="space-y-2 hidden">
+                                <div class="p-3 bg-green-50 rounded-lg">
+                                    <div class="text-sm text-gray-600">Expected Daily Sales</div>
+                                    <div class="text-2xl font-bold text-green-600" id="expectedSales">0</div>
+                                </div>
+                                <div class="text-sm text-gray-600 p-3 bg-blue-50 rounded-lg">
+                                    <strong>Industry Standard:</strong> 1-2% conversion rate is excellent for cold traffic. Focus on getting 100+ qualified visitors daily to start seeing consistent sales.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Builder Tab -->
+            <div id="product" class="tab-content hidden">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">Digital Product Builder</h2>
+                    <p class="text-gray-600 mb-6">Create your no-brainer digital product that provides clear transformation</p>
+
+                    <div class="space-y-6">
+                        <div class="p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+                            <h4 class="font-bold mb-2">🎯 The Transformation Formula</h4>
+                            <p class="text-sm">Your product must bridge Point A (pain/problem) to Point B (desire/solution)</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Product Name</label>
+                            <input type="text" id="productName" class="input-field" placeholder="e.g., The $40K Digital Product Blueprint">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Point A - Where They Are Now (Pain)</label>
+                                <textarea id="pointA" class="input-field" rows="4" placeholder="e.g., Struggling to make consistent sales, posting daily but no results, confused about what to sell..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Point B - Where They Want to Be (Desire)</label>
+                                <textarea id="pointB" class="input-field" rows="4" placeholder="e.g., Making $10K+ monthly, selling daily on autopilot, clear profitable niche..."></textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Your Story/Experience (Why You're Qualified)</label>
+                            <textarea id="yourStory" class="input-field" rows="4" placeholder="Share your transformation story that relates to this product..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Product Type</label>
+                            <select id="productType" class="input-field">
+                                <option value="">Select type...</option>
+                                <option value="course">Course</option>
+                                <option value="ebook">E-book</option>
+                                <option value="templates">Templates</option>
+                                <option value="spreadsheets">Spreadsheets</option>
+                                <option value="printables">Printables</option>
+                                <option value="app">App/Tool</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Front-End Price ($)</label>
+                            <input type="number" id="productPrice" class="input-field" placeholder="27">
+                            <p class="text-xs text-gray-500 mt-1">Recommended: $17-$47 for front-end offer</p>
+                        </div>
+
+                        <button class="btn-primary w-full" onclick="saveProduct()">💾 Save Product Details</button>
+                        
+                        <div id="productSaved" class="hidden p-4 bg-green-50 border-l-4 border-green-400 rounded">
+                            <p class="text-green-800 font-semibold">✅ Product saved successfully!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Funnel Calculator Tab -->
+            <div id="funnel" class="tab-content hidden">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">Complete Funnel Calculator</h2>
+                    <p class="text-gray-600 mb-6">Build your product ladder - The key to $40K months is multiple offers!</p>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+                            <h4 class="font-bold mb-2">💡 The Secret: Product Ladder Strategy</h4>
+                            <p class="text-sm">Instead of selling one $27 product, create a funnel that generates $482+ per customer through upsells and backend offers.</p>
+                        </div>
+
+                        <div id="productTiers">
+                            <h3 class="text-lg font-bold mb-3">Your Product Ladder:</h3>
+                            
+                            <div class="product-tier">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">1️⃣ Front-End Offer (Low Ticket)</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input type="text" class="input-field" placeholder="Product name" id="tier1Name" value="Entry Product">
+                                    <input type="number" class="input-field" placeholder="Price" id="tier1Price" value="27">
+                                </div>
+                            </div>
+
+                            <div class="product-tier">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">2️⃣ Upsell #1 (Main Offer)</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input type="text" class="input-field" placeholder="Product name" id="tier2Name" value="Core Course">
+                                    <input type="number" class="input-field" placeholder="Price" id="tier2Price" value="147">
+                                </div>
+                            </div>
+
+                            <div class="product-tier">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">3️⃣ Upsell #2</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input type="text" class="input-field" placeholder="Product name" id="tier3Name" value="Advanced Training">
+                                    <input type="number" class="input-field" placeholder="Price" id="tier3Price" value="197">
+                                </div>
+                            </div>
+
+                            <div class="product-tier">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">4️⃣ Upsell #3</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input type="text" class="input-field" placeholder="Product name" id="tier4Name" value="Templates Pack">
+                                    <input type="number" class="input-field" placeholder="Price" id="tier4Price" value="47">
+                                </div>
+                            </div>
+
+                            <div class="product-tier">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-bold">5️⃣ Order Bump / Bonus</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input type="text" class="input-field" placeholder="Product name" id="tier5Name" value="Quick Start Guide">
+                                    <input type="number" class="input-field" placeholder="Price" id="tier5Price" value="37">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary w-full" onclick="calculateFunnel()">📊 Calculate Full Funnel Revenue</button>
+
+                        <div id="funnelResults" class="hidden space-y-4">
+                            <div class="p-6 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg">
+                                <div class="text-center mb-4">
+                                    <div class="text-sm text-gray-600">Total Customer Value</div>
+                                    <div class="text-4xl font-bold gradient-text" id="totalCustomerValue">$0</div>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                                    <div class="bg-white p-4 rounded-lg text-center">
+                                        <div class="text-xs text-gray-600">1 Sale/Day</div>
+                                        <div class="text-xl font-bold text-green-600" id="oneSaleMonth">$0</div>
+                                        <div class="text-xs text-gray-500">per month</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg text-center">
+                                        <div class="text-xs text-gray-600">3 Sales/Day</div>
+                                        <div class="text-xl font-bold text-blue-600" id="threeSalesMonth">$0</div>
+                                        <div class="text-xs text-gray-500">per month</div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg text-center">
+                                        <div class="text-xs text-gray-600">For $40K/month</div>
+                                        <div class="text-xl font-bold text-purple-600" id="salesNeededFor40k">0</div>
+                                        <div class="text-xs text-gray-500">sales needed/day</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-green-50 border-l-4 border-green-400 rounded">
+                                <h4 class="font-bold mb-2">🎯 Traffic Goal Breakdown</h4>
+                                <p class="text-sm" id="trafficBreakdown"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Planner Tab -->
+            <div id="content" class="tab-content hidden">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">Content Strategy Planner</h2>
+                    <p class="text-gray-600 mb-6">Plan your reels with the 3-step conversion framework</p>
+
+                    <div class="space-y-6">
+                        <div class="p-4 bg-purple-50 border-l-4 border-purple-400 rounded">
+                            <h4 class="font-bold mb-2">📱 The 3-Element Framework</h4>
+                            <ol class="text-sm space-y-1 ml-4">
+                                <li>1. <strong>Hook:</strong> Grab attention (speak to DESIRES, not pain)</li>
+                                <li>2. <strong>Caption/Copy:</strong> Pre-sell them with value</li>
+                                <li>3. <strong>CTA:</strong> Activate with clear action (comment keyword)</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Content Piece #</label>
+                            <input type="number" id="contentNumber" class="input-field" value="1" min="1">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">🎯 Hook (First 3 seconds - Speak to DESIRES)</label>
+                            <textarea id="contentHook" class="input-field" rows="3" placeholder="e.g., 'Here's how I made $40,000 in one month...' or 'Watch me make sales while I sleep...'"></textarea>
+                            <p class="text-xs text-gray-500 mt-1">✅ Good: Show results, desires, transformation | ❌ Bad: Talk about pain points</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">✍️ Caption/Copy (Pre-sell with value)</label>
+                            <textarea id="contentCaption" class="input-field" rows="6" placeholder="Tell your story, provide value, build desire for your solution..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">📢 Call-to-Action (CTA)</label>
+                            <input type="text" id="contentCTA" class="input-field" placeholder="e.g., Comment 'GUIDE' and I'll send you my free checklist">
+                            <p class="text-xs text-gray-500 mt-1">Make it a comment keyword to boost engagement and enter DMs</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Target Keyword/Theme</label>
+                            <input type="text" id="contentKeyword" class="input-field" placeholder="e.g., passive income, digital products, make money online">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Posting Date/Time</label>
+                            <input type="datetime-local" id="contentDateTime" class="input-field">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="btn-primary" onclick="saveContent()">💾 Save Content Plan</button>
+                            <button class="btn-secondary" onclick="clearContentForm()">🔄 Clear & Plan Next</button>
+                        </div>
+
+                        <div id="contentSaved" class="hidden p-4 bg-green-50 border-l-4 border-green-400 rounded">
+                            <p class="text-green-800 font-semibold">✅ Content saved to your plan!</p>
+                        </div>
+
+                        <div id="savedContentList" class="mt-6">
+                            <h3 class="text-lg font-bold mb-3">📋 Your Content Calendar</h3>
+                            <div id="contentListContainer" class="space-y-3">
+                                <p class="text-gray-500 text-sm">No content planned yet. Start creating above!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist Tab -->
+            <div id="checklist" class="tab-content hidden">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">$40K Success Checklist</h2>
+                    <p class="text-gray-600 mb-6">Follow this exact roadmap to replicate the results</p>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 flex items-center">
+                                <span class="mr-2">1️⃣</span> Product Foundation
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Identify your transformation story (what you overcame/achieved)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Create front-end "no-brainer" digital product ($17-$47)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Set up sales page on Stan Store or similar platform</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Link ONE product in bio (no confusion = more sales)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 flex items-center">
+                                <span class="mr-2">2️⃣</span> Build Your Funnel
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Create upsell offer #1 ($97-$197)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Create upsell offer #2 ($47-$97)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Create order bump ($27-$47)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Set up automated funnel sequence (total value: $400-$500+)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 flex items-center">
+                                <span class="mr-2">3️⃣</span> Traffic & Content Strategy
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Choose primary platform (Instagram, TikTok, YouTube, Facebook)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Master hook formulas (speak to DESIRES not pain)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Create content calendar (3-4 posts per week minimum)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Write compelling captions that pre-sell</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Set up comment keyword CTAs to drive DMs</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 flex items-center">
+                                <span class="mr-2">4️⃣</span> Conversion Optimization
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Track daily traffic to sales page</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Track conversion rate (goal: 1-2% minimum)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Get 100+ qualified visitors daily to sales page</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Test and improve sales page copy</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold mb-3 flex items-center">
+                                <span class="mr-2">5️⃣</span> Scale to $40K/Month
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Hit first $1K month (focus on consistency)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Hit first $10K month (scale traffic & optimize funnel)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Increase posting frequency (2-3 reels/day)</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Drive 700+ qualified visitors daily</span>
+                                    </label>
+                                </div>
+                                <div class="checklist-item">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="mr-3 w-5 h-5" onchange="saveChecklist()">
+                                        <span>Achieve 3+ sales daily with full funnel</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="btn-secondary" onclick="resetChecklist()">🔄 Reset Checklist</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide Tab -->
+            <div id="guide" class="tab-content hidden">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 gradient-text">Complete Implementation Guide</h2>
+                    
+                    <div class="space-y-6">
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">📊 The $40K Formula Breakdown</h3>
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <p class="mb-3"><strong>Core Equation:</strong></p>
+                                <div class="font-mono text-sm bg-white p-3 rounded">
+                                    Average Customer Value ($482) × Daily Sales (3) × 30 Days = $43,380/month
+                                </div>
+                                <p class="mt-3 text-sm">This beats the traditional model of selling one $27 product for $810/month by 53X!</p>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">🎯 Step 1: Create Your No-Brainer Product</h3>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>What makes a "no-brainer" product?</strong></p>
+                                <ul class="list-disc ml-6 space-y-2">
+                                    <li><strong>Clear Transformation:</strong> Takes customer from Point A (current pain/problem) to Point B (desired outcome)</li>
+                                    <li><strong>Based on YOUR Story:</strong> Use your real experience (weight loss, overcoming depression, building a business, etc.)</li>
+                                    <li><strong>Solves ONE Specific Problem:</strong> Don't try to be everything to everyone</li>
+                                    <li><strong>Easy Yes Price Point:</strong> $17-$47 for front-end (low barrier to entry)</li>
+                                </ul>
+
+                                <div class="p-3 bg-yellow-50 rounded mt-3">
+                                    <p class="font-bold">⚠️ Common Mistakes to Avoid:</p>
+                                    <ul class="list-disc ml-6 mt-2 space-y-1">
+                                        <li>Copying "cute" templates from Etsy/Canva</li>
+                                        <li>Creating what everyone else is creating</li>
+                                        <li>Making products without clear transformation</li>
+                                        <li>Picking niches you have no experience in</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">💰 Step 2: Build Your Product Ladder</h3>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>The Secret to $40K months:</strong> Multiple products in sequence, not just one!</p>
+                                
+                                <div class="space-y-2">
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-bold">Product 1: Front-End Offer ($27)</p>
+                                        <p>Purpose: Get them in the door, build trust, low commitment</p>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-bold">Product 2: Main Course/Upsell ($147-$197)</p>
+                                        <p>Purpose: Your core offer, deep transformation, main value</p>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-bold">Product 3: Advanced Training ($97-$147)</p>
+                                        <p>Purpose: Next-level strategies, faster results</p>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-bold">Product 4: Templates/Tools ($37-$47)</p>
+                                        <p>Purpose: Done-for-you resources, implementation help</p>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-bold">Product 5: Order Bump ($27-$37)</p>
+                                        <p>Purpose: Quick add-on during checkout</p>
+                                    </div>
+                                </div>
+
+                                <p class="font-bold mt-4">Total Value: $482 per customer</p>
+                                <p>Not everyone will buy everything, but your average customer value should be $200-$500</p>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">📱 Step 3: Master Traffic & Content</h3>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>The 3-Element Framework for Every Post:</strong></p>
+                                
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">1. Hook (First 3 Seconds)</p>
+                                    <ul class="list-disc ml-6 mt-2">
+                                        <li>Speak to DESIRES (what they want) not pain</li>
+                                        <li>Show results, transformation, lifestyle</li>
+                                        <li>Example: "Here's how I made $40K last month..." ✅</li>
+                                        <li>NOT: "Are you struggling to make money?" ❌</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">2. Caption/Copy (Pre-Sell Them)</p>
+                                    <ul class="list-disc ml-6 mt-2">
+                                        <li>Tell your transformation story</li>
+                                        <li>Provide genuine value</li>
+                                        <li>Build desire for the solution</li>
+                                        <li>They should be "sold" before the CTA</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">3. Call-to-Action (Activate Them)</p>
+                                    <ul class="list-disc ml-6 mt-2">
+                                        <li>Use comment keywords for engagement</li>
+                                        <li>Example: "Comment 'GUIDE' for my free checklist"</li>
+                                        <li>Send them directly to PAID product in DMs</li>
+                                        <li>Not a freebie - straight to your offer</li>
+                                    </ul>
+                                </div>
+
+                                <p class="font-bold mt-4">Posting Frequency:</p>
+                                <ul class="list-disc ml-6">
+                                    <li>Minimum: 3-4 reels per week</li>
+                                    <li>Optimal: 1-3 reels per day</li>
+                                    <li>Focus on quality hooks and copy over quantity</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">📈 Step 4: The Math Behind $40K</h3>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>Traffic to Sales Conversion:</strong></p>
+                                <div class="p-3 bg-gray-50 rounded font-mono text-xs">
+                                    For every 100 people who see your offer:<br>
+                                    1-2 should buy (1-2% conversion rate)<br><br>
+                                    
+                                    Daily Traffic Goal: 700 visitors<br>
+                                    Expected Daily Sales: 7 buyers<br>
+                                    Reality (conservative): 3-4 complete funnel purchases<br><br>
+                                    
+                                    3 sales × $482 average = $1,446/day<br>
+                                    $1,446 × 30 days = $43,380/month
+                                </div>
+
+                                <div class="p-3 bg-yellow-50 rounded mt-3">
+                                    <p class="font-bold">Diagnosis Tool:</p>
+                                    <ul class="list-disc ml-6 mt-2">
+                                        <li><strong>Getting 100+ visitors but no sales?</strong> → Sales problem (fix offer, sales page, price)</li>
+                                        <li><strong>Not getting 100 visitors daily?</strong> → Traffic problem (post more, improve hooks, boost engagement)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">🛠️ Recommended Tools & Platforms</h3>
+                            <div class="space-y-3 text-sm">
+                                <p><strong>Where to Host Your Products:</strong></p>
+                                <ul class="list-disc ml-6 space-y-2">
+                                    <li><strong>Stan Store</strong> - Easy setup, handles upsells, built for creators (mentioned in video)</li>
+                                    <li><strong>Gumroad</strong> - Simple, creator-friendly, good for beginners</li>
+                                    <li><strong>ThriveCart</strong> - Advanced funnels, one-time payment</li>
+                                    <li><strong>Kajabi</strong> - All-in-one (courses, email, funnels) but pricey</li>
+                                    <li><strong>Systeme.io</strong> - Free plan available, complete funnel builder</li>
+                                </ul>
+
+                                <p class="mt-4"><strong>Content Creation:</strong></p>
+                                <ul class="list-disc ml-6 space-y-2">
+                                    <li><strong>Canva</strong> - Design products, thumbnails, graphics</li>
+                                    <li><strong>CapCut</strong> - Edit reels (free, easy to use)</li>
+                                    <li><strong>ChatGPT</strong> - Help with hooks, captions, product outlines</li>
+                                </ul>
+
+                                <p class="mt-4"><strong>Platforms to Sell On:</strong></p>
+                                <ul class="list-disc ml-6 space-y-2">
+                                    <li><strong>Instagram</strong> - Best for reels, visual products, lifestyle niches</li>
+                                    <li><strong>TikTok</strong> - Massive reach, younger audience, viral potential</li>
+                                    <li><strong>YouTube</strong> - Long-form trust building, evergreen traffic</li>
+                                    <li><strong>Facebook</strong> - Older demographic, great for certain niches</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">💡 Key Principles for Success</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="p-3 bg-blue-50 rounded">
+                                    <p class="font-bold">1. One Product in Bio</p>
+                                    <p>Confusion kills sales. Only promote ONE front-end offer publicly. Backend offers come after purchase.</p>
+                                </div>
+
+                                <div class="p-3 bg-blue-50 rounded">
+                                    <p class="font-bold">2. Focus on Transformation</p>
+                                    <p>Your product isn't a PDF or video course - it's the BRIDGE from where they are to where they want to be.</p>
+                                </div>
+
+                                <div class="p-3 bg-blue-50 rounded">
+                                    <p class="font-bold">3. Speak to Desires, Not Pain</p>
+                                    <p>People scroll to escape pain. They stop for things they WANT. Show them the dream life, not the nightmare.</p>
+                                </div>
+
+                                <div class="p-3 bg-blue-50 rounded">
+                                    <p class="font-bold">4. Your Story Is Your Advantage</p>
+                                    <p>You can't compete with AI or templates. But YOUR unique experience? That's irreplaceable.</p>
+                                </div>
+
+                                <div class="p-3 bg-blue-50 rounded">
+                                    <p class="font-bold">5. Consistency Over Perfection</p>
+                                    <p>Post 3-4 times per week consistently beats posting daily for one week then quitting.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-bold mb-3">🎯 Your Action Plan (Start Today)</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">Week 1: Foundation</p>
+                                    <ul class="list-disc ml-6">
+                                        <li>Identify your transformation story</li>
+                                        <li>Create front-end digital product</li>
+                                        <li>Set up sales page (Stan Store, Gumroad, etc.)</li>
+                                        <li>Post 3-4 pieces of content</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">Week 2-4: Build Momentum</p>
+                                    <ul class="list-disc ml-6">
+                                        <li>Create 1-2 upsell products</li>
+                                        <li>Post daily (1-3 reels)</li>
+                                        <li>Track traffic & conversions</li>
+                                        <li>Make first sales!</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">Month 2-3: Optimize & Scale</p>
+                                    <ul class="list-disc ml-6">
+                                        <li>Complete full funnel (5 products)</li>
+                                        <li>Improve conversion rate to 1-2%</li>
+                                        <li>Scale traffic to 100+ daily visitors</li>
+                                        <li>Target: $1K-$10K months</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-3 bg-green-50 rounded">
+                                    <p class="font-bold">Month 4+: Scale to $40K</p>
+                                    <ul class="list-disc ml-6">
+                                        <li>Post 2-3 reels daily</li>
+                                        <li>Drive 700+ qualified visitors daily</li>
+                                        <li>Achieve 3+ sales daily</li>
+                                        <li>Hit $40K months consistently</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="p-4 bg-gradient-to-r from-purple-100 to-blue-100 rounded-lg">
+                            <h3 class="text-xl font-bold mb-3">🌟 Final Thoughts</h3>
+                            <p class="text-sm mb-3">
+                                This system works because it's based on proven sales psychology and real results. It's not a hack or trick - it's a legitimate business model that combines:
+                            </p>
+                            <ul class="list-disc ml-6 text-sm space-y-1">
+                                <li>Value-first content marketing (free organic traffic)</li>
+                                <li>Low-barrier front-end offers (easy first purchase)</li>
+                                <li>Strategic backend monetization (where real profit happens)</li>
+                                <li>Authentic storytelling (builds trust & connection)</li>
+                            </ul>
+                            <p class="text-sm mt-3 font-bold">
+                                Remember: Money in the hands of good people who want to serve others is extremely powerful. Use this system to create the freedom and impact you're capable of.
+                            </p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Local Storage Keys
+        const STORAGE_KEYS = {
+            PRODUCT: 'digitalProductData',
+            FUNNEL: 'funnelData',
+            CONTENT: 'contentPlans',
+            CHECKLIST: 'checklistProgress'
+        };
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Load data if needed
+            if (tabName === 'content') loadContentList();
+        }
+
+        // Quick Revenue Calculator
+        function calculateQuickRevenue() {
+            const frontPrice = parseFloat(document.getElementById('quickFrontPrice').value) || 0;
+            const backendPrice = parseFloat(document.getElementById('quickBackendPrice').value) || 0;
+            const dailySales = parseInt(document.getElementById('quickDailySales').value) || 0;
+
+            const customerValue = frontPrice + backendPrice;
+            const monthlyRevenue = customerValue * dailySales * 30;
+
+            document.getElementById('quickMonthlyRevenue').textContent = 
+                '$' + monthlyRevenue.toLocaleString();
+            document.getElementById('quickResult').classList.remove('hidden');
+        }
+
+        // Conversion Calculator
+        function calculateConversion() {
+            const traffic = parseInt(document.getElementById('dailyTraffic').value) || 0;
+            const conversionRate = parseFloat(document.getElementById('conversionRate').value) || 0;
+
+            const expectedSales = Math.floor(traffic * (conversionRate / 100));
+
+            document.getElementById('expectedSales').textContent = expectedSales;
+            document.getElementById('conversionResult').classList.remove('hidden');
+        }
+
+        // Save Product
+        function saveProduct() {
+            const productData = {
+                name: document.getElementById('productName').value,
+                pointA: document.getElementById('pointA').value,
+                pointB: document.getElementById('pointB').value,
+                story: document.getElementById('yourStory').value,
+                type: document.getElementById('productType').value,
+                price: document.getElementById('productPrice').value,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem(STORAGE_KEYS.PRODUCT, JSON.stringify(productData));
+            
+            document.getElementById('productSaved').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('productSaved').classList.add('hidden');
+            }, 3000);
+        }
+
+        // Calculate Full Funnel
+        function calculateFunnel() {
+            const prices = [
+                parseFloat(document.getElementById('tier1Price').value) || 0,
+                parseFloat(document.getElementById('tier2Price').value) || 0,
+                parseFloat(document.getElementById('tier3Price').value) || 0,
+                parseFloat(document.getElementById('tier4Price').value) || 0,
+                parseFloat(document.getElementById('tier5Price').value) || 0
+            ];
+
+            const totalValue = prices.reduce((sum, price) => sum + price, 0);
+
+            // Save funnel data
+            const funnelData = {
+                tier1: {name: document.getElementById('tier1Name').value, price: prices[0]},
+                tier2: {name: document.getElementById('tier2Name').value, price: prices[1]},
+                tier3: {name: document.getElementById('tier3Name').value, price: prices[2]},
+                tier4: {name: document.getElementById('tier4Name').value, price: prices[3]},
+                tier5: {name: document.getElementById('tier5Name').value, price: prices[4]},
+                totalValue: totalValue
+            };
+            localStorage.setItem(STORAGE_KEYS.FUNNEL, JSON.stringify(funnelData));
+
+            // Calculate projections
+            const oneSaleMonth = totalValue * 30;
+            const threeSalesMonth = totalValue * 3 * 30;
+            const salesNeededFor40k = Math.ceil(40000 / (totalValue * 30));
+
+            // Display results
+            document.getElementById('totalCustomerValue').textContent = '$' + totalValue.toLocaleString();
+            document.getElementById('oneSaleMonth').textContent = '$' + oneSaleMonth.toLocaleString();
+            document.getElementById('threeSalesMonth').textContent = '$' + threeSalesMonth.toLocaleString();
+            document.getElementById('salesNeededFor40k').textContent = salesNeededFor40k;
+
+            // Traffic breakdown
+            const trafficNeeded = salesNeededFor40k * 100; // Assuming 1% conversion
+            document.getElementById('trafficBreakdown').textContent = 
+                `To hit $40K/month with a $${totalValue} average customer value, you need ${salesNeededFor40k} sale(s) per day. At 1% conversion rate, that means ${trafficNeeded} qualified visitors to your sales page daily. Post 2-3 engaging reels per day to achieve this.`;
+
+            document.getElementById('funnelResults').classList.remove('hidden');
+        }
+
+        // Content Planning
+        function saveContent() {
+            const contentData = {
+                number: document.getElementById('contentNumber').value,
+                hook: document.getElementById('contentHook').value,
+                caption: document.getElementById('contentCaption').value,
+                cta: document.getElementById('contentCTA').value,
+                keyword: document.getElementById('contentKeyword').value,
+                dateTime: document.getElementById('contentDateTime').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Get existing content or initialize empty array
+            let contentList = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTENT) || '[]');
+            contentList.push(contentData);
+            localStorage.setItem(STORAGE_KEYS.CONTENT, JSON.stringify(contentList));
+
+            document.getElementById('contentSaved').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('contentSaved').classList.add('hidden');
+            }, 3000);
+
+            loadContentList();
+        }
+
+        function clearContentForm() {
+            document.getElementById('contentHook').value = '';
+            document.getElementById('contentCaption').value = '';
+            document.getElementById('contentCTA').value = '';
+            document.getElementById('contentKeyword').value = '';
+            document.getElementById('contentDateTime').value = '';
+            
+            // Increment content number
+            const currentNum = parseInt(document.getElementById('contentNumber').value) || 1;
+            document.getElementById('contentNumber').value = currentNum + 1;
+        }
+
+        function loadContentList() {
+            const contentList = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTENT) || '[]');
+            const container = document.getElementById('contentListContainer');
+
+            if (contentList.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-sm">No content planned yet. Start creating above!</p>';
+                return;
+            }
+
+            container.innerHTML = contentList.map((content, index) => `
+                <div class="card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold">Content #${content.number}</h4>
+                        <button class="delete-btn" onclick="deleteContent(${index})">Delete</button>
+                    </div>
+                    <p class="text-sm mb-2"><strong>Hook:</strong> ${content.hook}</p>
+                    <p class="text-sm mb-2"><strong>CTA:</strong> ${content.cta}</p>
+                    <p class="text-sm text-gray-600"><strong>Keyword:</strong> ${content.keyword}</p>
+                    ${content.dateTime ? `<p class="text-xs text-gray-500 mt-2">Scheduled: ${new Date(content.dateTime).toLocaleString()}</p>` : ''}
+                </div>
+            `).reverse().join('');
+        }
+
+        function deleteContent(index) {
+            let contentList = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTENT) || '[]');
+            contentList.splice(index, 1);
+            localStorage.setItem(STORAGE_KEYS.CONTENT, JSON.stringify(contentList));
+            loadContentList();
+        }
+
+        // Checklist Management
+        function saveChecklist() {
+            const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+            const progress = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(progress));
+
+            // Update visual state
+            checkboxes.forEach((checkbox, index) => {
+                const parent = checkbox.closest('.checklist-item');
+                if (checkbox.checked) {
+                    parent.classList.add('completed');
+                } else {
+                    parent.classList.remove('completed');
+                }
+            });
+        }
+
+        function resetChecklist() {
+            if (confirm('Are you sure you want to reset the entire checklist?')) {
+                localStorage.removeItem(STORAGE_KEYS.CHECKLIST);
+                const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                    cb.closest('.checklist-item').classList.remove('completed');
+                });
+            }
+        }
+
+        function loadChecklist() {
+            const progress = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKLIST) || '[]');
+            const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+            
+            checkboxes.forEach((checkbox, index) => {
+                if (progress[index]) {
+                    checkbox.checked = true;
+                    checkbox.closest('.checklist-item').classList.add('completed');
+                }
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadChecklist();
+            loadContentList();
+            
+            // Load saved product data if exists
+            const savedProduct = localStorage.getItem(STORAGE_KEYS.PRODUCT);
+            if (savedProduct) {
+                const data = JSON.parse(savedProduct);
+                document.getElementById('productName').value = data.name || '';
+                document.getElementById('pointA').value = data.pointA || '';
+                document.getElementById('pointB').value = data.pointB || '';
+                document.getElementById('yourStory').value = data.story || '';
+                document.getElementById('productType').value = data.type || '';
+                document.getElementById('productPrice').value = data.price || '';
+            }
+
+            // Load saved funnel data if exists
+            const savedFunnel = localStorage.getItem(STORAGE_KEYS.FUNNEL);
+            if (savedFunnel) {
+                const data = JSON.parse(savedFunnel);
+                document.getElementById('tier1Name').value = data.tier1?.name || 'Entry Product';
+                document.getElementById('tier1Price').value = data.tier1?.price || 27;
+                document.getElementById('tier2Name').value = data.tier2?.name || 'Core Course';
+                document.getElementById('tier2Price').value = data.tier2?.price || 147;
+                document.getElementById('tier3Name').value = data.tier3?.name || 'Advanced Training';
+                document.getElementById('tier3Price').value = data.tier3?.price || 197;
+                document.getElementById('tier4Name').value = data.tier4?.name || 'Templates Pack';
+                document.getElementById('tier4Price').value = data.tier4?.price || 47;
+                document.getElementById('tier5Name').value = data.tier5?.name || 'Quick Start Guide';
+                document.getElementById('tier5Price').value = data.tier5?.price || 37;
+            }
+        });
+    </script>
+</body>
+</html>
